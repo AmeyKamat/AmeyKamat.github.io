@@ -364,7 +364,7 @@ function updateTimeline() {
 function start() {
   // Without a graphics card the animation would slow the whole page, so it is left out.
   const gl = canvas.getContext('webgl', { antialias: false, failIfMajorPerformanceCaveat: true });
-  if (!gl) return;
+  if (!gl) return window.track?.('Animation unavailable');
 
   const program = createProgram(gl);
   whenLinked(gl, program, () => animate(gl, program));
