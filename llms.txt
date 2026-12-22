@@ -8,7 +8,7 @@ Email: amey@ameykamat.in
 ## Work
 
 - Generative engine optimization: architected a loop at Intuit that influences how LLMs represent its content, measures their live responses, and feeds the findings back in.
-- Agentic and generative AI: introduced real-time content generation built on retrieval, demonstrated nine generative AI use cases at Intuit's Global Engineering Days, contributed to three patent-considered inventions, and wrote two internal whitepapers on agentic AI. Trained every employee in Intuit's India office to apply generative AI using LangChain.
+- Agentic and generative AI: introduced real-time content generation built on retrieval, demonstrated nine generative AI use cases at Intuit's Global Engineering Days, contributed to three patent-considered inventions, and wrote two internal whitepapers on agentic AI. Trained more than 1,000 employees in Intuit's India office to apply generative AI using LangChain.
 - Multi-tenant rendering: redesigned a centralized rendering stack so teams release their own components independently.
 - Migrations: led the migration of the marketing and customer success sites for TurboTax, QuickBooks and Credit Karma, more than 10,000 pages at over 1,000 transactions a second.
 - Resilience: at Barclays, built a second channel that kept credit card applications coming in during third-party outages, and raised batch success by 15%. At EY, designed a notification service behind about 10,000 emails a day.
