@@ -4,43 +4,17 @@ This is the live version on my website deployed at [ameykamat.in](https://ameyka
 
 NOTE: THIS IS NOT AN OPEN SOURCE PROJECT. PLEASE READ GUIDELINES FOR USING THIS TEMPLATE FOR YOUR PERSONAL USE.
 
-## How to setup this project
+## Run locally
 
-Before setting up the project, you will need following dependancies.
-
-### Requirements:
-
-- node >=14.15.0
-- npm >=6.14.8
-
-### Generate Build Files
+The site is plain HTML, CSS and JavaScript with no build step. Serve the repo folder and open [http://localhost:8080](http://localhost:8080):
 
 ```
-> cd path/to/the/repo/website
-> npm install
-> npm run build
+> python3 -m http.server 8080
 ```
 
-Build files will be created in root directory of the repo.
+GitHub Pages publishes the files as they are.
 
-### Run for Development
-
-```
-> cd path/to/the/repo/website
-> npm start
-```
-
-Project will be deployed at [http://localhost:3000](http://localhost:3000)
-
-The page will reload if you make edits. You will also see any lint errors in the console.
-
-## Styling
-
-Website uses following color scheme.
-
-- Primary : rgb(63,81,181)
-- Secondory: rgba(0,0,0,.54), rgb(245, 245, 245)
-
+The fonts in `fonts/` are under the SIL Open Font License, included beside them.
 
 ## Use of the Template
 
