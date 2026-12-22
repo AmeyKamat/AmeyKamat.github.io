@@ -231,12 +231,21 @@ function createProgram(gl) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(shader));
     gl.attachShader(program, shader);
   }
   gl.linkProgram(program);
-  gl.useProgram(program);
   return program;
+}
+
+// Asking for a result too early would freeze the page until the graphics driver finishes.
+function whenLinked(gl, program, run) {
+  const parallel = gl.getExtension('KHR_parallel_shader_compile');
+  if (parallel && !gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+    setTimeout(() => whenLinked(gl, program, run), 50);
+    return;
+  }
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return console.error(gl.getProgramInfoLog(program));
+  run();
 }
 
 function createBuffer(gl, data) {
@@ -353,11 +362,17 @@ function updateTimeline() {
 }
 
 function start() {
-  const gl = canvas.getContext('webgl', { antialias: false });
+  // Without a graphics card the animation would slow the whole page, so it is left out.
+  const gl = canvas.getContext('webgl', { antialias: false, failIfMajorPerformanceCaveat: true });
   if (!gl) return;
 
-  const count = isWide() ? 16000 : 7000;
   const program = createProgram(gl);
+  whenLinked(gl, program, () => animate(gl, program));
+}
+
+function animate(gl, program) {
+  gl.useProgram(program);
+  const count = isWide() ? 16000 : 7000;
   const cached = (find) => {
     const found = {};
     return (name) => found[name] ?? (found[name] = find(name));
