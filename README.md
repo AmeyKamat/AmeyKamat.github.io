@@ -16,6 +16,14 @@ GitHub Pages publishes the files as they are.
 
 The fonts in `fonts/` are under the SIL Open Font License, included beside them.
 
+## Resume
+
+The site links to `resume/kamat_amey.pdf`. After editing `resume/kamat_amey.tex`, rebuild it with [Tectonic](https://tectonic-typesetting.github.io/):
+
+```
+> tectonic resume/kamat_amey.tex
+```
+
 ## Use of the Template
 
 - Use of this template is NOT permitted for any commercial or business purpose.
